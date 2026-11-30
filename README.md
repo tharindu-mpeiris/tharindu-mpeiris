@@ -18,7 +18,7 @@
 
 I design and build enterprise web applications with **C#, .NET, ASP.NET Core, React, TypeScript and Microsoft Azure**, owning features end to end, from domain modelling and API design to production-ready front ends.
 
-My focus is software that stays **reliable, secure and easy to change** as it grows: choosing the right architecture for the problem, whether a well-structured monolith, a modular monolith or event-driven microservices, and backing it with automated tests, code reviews and CI/CD.
+My focus is software that stays **reliable, secure and easy to change** as it grows. I choose the architecture that fits the problem, whether a well-structured monolith, a modular monolith or event-driven microservices, and back it with automated tests, architecture tests, observability and CI/CD. Outside client work, I build my own systems to explore **AI integration, cloud-native tooling and new architecture patterns**.
 
 Microsoft Certified **DevOps Engineer Expert (AZ-400)** and **Azure Developer Associate (AZ-204)**.
 
@@ -28,12 +28,13 @@ Microsoft Certified **DevOps Engineer Expert (AZ-400)** and **Azure Developer As
 
 | | |
 |---|---|
-| **Backend & APIs** | REST APIs and Minimal APIs on .NET 10 / ASP.NET Core, EF Core and Dapper data access, background processing |
-| **Architecture** | Clean Architecture, Vertical Slice, Modular Monolith, Microservices, Event-Driven Architecture |
-| **Domain design** | Domain-Driven Design, CQRS, domain events, MediatR, Repository &amp; Unit of Work |
-| **Frontend** | React 19 + TypeScript with TanStack Router / Query / Table, Tailwind CSS, Radix UI |
-| **Cloud & DevOps** | Azure App Service, Azure SQL, Service Bus, Blob Storage, Entra ID, Azure DevOps CI/CD, Docker |
-| **Quality** | Unit, integration and end-to-end testing, code reviews, coding standards, mentoring |
+| **Backend & APIs** | .NET 10 Web APIs and Minimal APIs, API versioning, OpenAPI, background jobs, resilient HTTP integrations |
+| **Architecture** | Clean, Vertical Slice, Hexagonal (Ports &amp; Adapters), Modular Monolith, Microservices, Event-Driven |
+| **Domain design** | DDD aggregates and value objects, CQRS, domain and integration events, Outbox pattern |
+| **Frontend** | React 19 + TypeScript, TanStack, Next.js, design systems in Nx / Turborepo monorepos |
+| **Cloud & DevOps** | Azure, .NET Aspire, Docker, GitHub Actions, Azure Pipelines |
+| **AI integration** | Microsoft.Extensions.AI, Semantic Kernel, Model Context Protocol (MCP), Gemini, Ollama, vector search with pgvector |
+| **Quality** | Unit, integration, end-to-end and architecture testing, Testcontainers, OpenTelemetry, code reviews, mentoring |
 
 ---
 
@@ -41,28 +42,46 @@ Microsoft Certified **DevOps Engineer Expert (AZ-400)** and **Azure Developer As
 
 - **Architecture follows the problem.** Start simple, keep boundaries clean, and split into services only when it pays off.
 - **Model the domain first.** Clear use cases and domain rules before endpoints and screens.
-- **Tested at every layer.** From domain logic to API contracts to the UI.
+- **Enforce the design.** Architecture tests and module boundaries keep the structure from eroding over time.
+- **Tested at every layer.** From domain logic to API contracts (with real databases in containers) to the UI.
+- **Built to be operated.** Structured logging, health checks, tracing and resilience are part of the feature.
 - **Reviews raise the bar.** Consistent standards and constructive reviews prevent production bugs.
-- **Built to be operated.** Logging, resilience and observability are part of the feature, not an afterthought.
+
+---
+
+### Architecture &amp; patterns
+
+| Area | What I use |
+|---|---|
+| **Architecture styles** | Clean Architecture · Vertical Slice Architecture · Hexagonal / Ports &amp; Adapters · Monolithic · Modular Monolith · Microservices · Event-Driven Architecture · Layered (N-Tier) |
+| **Domain-driven design** | Bounded contexts · Aggregates · Value objects · Domain events · Integration events · Repository &amp; Unit of Work · Specification pattern |
+| **Application patterns** | CQRS · Mediator (MediatR pipeline behaviors) · Validation pipeline (FluentValidation) · Outbox pattern · Background workers |
+| **Distributed systems** | API Gateway (YARP, Ocelot) · Message brokers (RabbitMQ, Azure Service Bus) · Real-time (SignalR, Socket.IO, Server-Sent Events) · Caching (Redis, HybridCache) |
+| **Resilience &amp; ops** | Polly / HTTP resilience · Health checks · OpenTelemetry tracing and metrics · Structured logging · Architecture tests (NetArchTest) |
+| **Code organisation** | Monorepos (Nx, Turborepo, pnpm workspaces) · Shared design systems and typed API clients · SOLID |
 
 ---
 
 ### Tech stack
 
 <p>
-  <img src="https://skillicons.dev/icons?i=cs,dotnet,ts,react,nodejs,nestjs,azure,docker,postgres,mysql,redis,rabbitmq,git,vite,tailwind&perline=15" alt="Tech stack icons" />
+  <img src="https://skillicons.dev/icons?i=cs,dotnet,ts,react,nextjs,nodejs,nestjs,python,fastapi,azure,docker,githubactions,postgres,mysql,redis,rabbitmq,git,vite,tailwind&perline=11" alt="Tech stack icons" />
 </p>
 
 | Area | Technologies |
 |---|---|
-| **Languages** | C#, TypeScript, JavaScript, SQL |
-| **Backend** | .NET 10 / 8, ASP.NET Core (Web API, Minimal APIs, MVC), Entity Framework Core, Dapper, LINQ, MediatR, Hangfire, Quartz.NET, NestJS, Prisma |
-| **Frontend** | React 19, TanStack (Router, Query, Table, Virtual), Redux Toolkit, Vite, Tailwind CSS, Radix UI, shadcn/ui, Material UI |
-| **Data** | SQL Server, Azure SQL, PostgreSQL, MySQL, Neo4j, Redis |
-| **Messaging & real-time** | RabbitMQ, MassTransit, Azure Service Bus, SignalR, Socket.IO |
-| **Cloud & DevOps** | Microsoft Azure, Azure DevOps (Repos, Pipelines), CI/CD, Docker, Git, SonarQube |
-| **Security** | Microsoft Entra ID, OAuth 2.0, JWT, Active Directory / LDAP, role-based access control |
-| **Testing** | xUnit, NSubstitute, Moq, Vitest, Jest, Playwright, React Testing Library, Storybook |
+| **Languages** | C#, TypeScript, JavaScript, SQL, Python |
+| **.NET** | .NET 10 / 8, ASP.NET Core (Web API, Minimal APIs, MVC), .NET Aspire, Entity Framework Core, Dapper, MediatR, FluentValidation, Mapperly, AutoMapper, Hangfire, Quartz.NET, TickerQ, Scalar / Swagger |
+| **Node.js & Python** | NestJS (CQRS, BullMQ), Fastify, Prisma, FastAPI, Pydantic, SQLAlchemy |
+| **Frontend** | React 19, Next.js, TanStack (Router, Query, Table, Form, Virtual), React Hook Form + Zod, Redux Toolkit, Zustand, Vite, Tailwind CSS, Radix UI, shadcn/ui, Material UI |
+| **Data** | SQL Server, Azure SQL, PostgreSQL (pgvector), MySQL, Neo4j, Redis |
+| **Messaging & real-time** | RabbitMQ, MassTransit, Azure Service Bus, SignalR, Azure SignalR Service, Socket.IO |
+| **Cloud** | Azure App Service, Blob Storage, Service Bus, Entra ID, Microsoft Graph, Application Insights |
+| **DevOps** | Azure DevOps Pipelines, GitHub Actions, Docker, Docker Compose, SonarQube |
+| **Observability** | OpenTelemetry, Serilog, Application Insights, Prometheus, Pino |
+| **Security** | Microsoft Entra ID / MSAL, OAuth 2.0, OpenID Connect, JWT, Active Directory / LDAP, OTP, role-based access control |
+| **AI & ML** | Microsoft.Extensions.AI, Semantic Kernel, Model Context Protocol, Google Gemini, Ollama, LiveKit voice agents, ML.NET, TensorFlow.js |
+| **Testing** | xUnit, NSubstitute, Moq, FluentAssertions, Shouldly, Testcontainers, NetArchTest, Playwright, Vitest, Jest, React Testing Library, Storybook, axe-core |
 
 ---
 
